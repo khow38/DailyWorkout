@@ -103,9 +103,19 @@ node scripts/build-face-study.mjs
 
 ```powershell
 git status
-git add index.html README.md THIRD_PARTY.md src scripts assets tests package.json package-lock.json
+git add -- README.md TODO.md
+git diff --cached --stat
 git commit -m "Describe your change"
 ```
+
+### 3D 에셋
+
+- **편집 원본**은 모델마다 이어서 작업할 기준 `.blend`를 정해 Git LFS로 관리합니다. 첫 모델을 등록할 때 LFS 추적 규칙을 `.gitattributes`에 함께 커밋합니다.
+- **앱에 적용한 모델**은 빌드에 쓰는 `.glb`를 관련 코드와 함께 버전 관리합니다. 작은 파일은 일반 Git에 넣고, 큰 파일에는 Git LFS를 사용합니다. 제작 스크립트와 문서는 일반 Git으로 관리합니다.
+- **중간 실험본과 비교 렌더**는 Git이 무시하는 `test-results/`에 두고, 다른 PC에서 다시 열어야 하는 버전은 따로 백업합니다.
+- **외부 에셋**은 저장소 공유와 앱 배포에 필요한 권한을 각각 확인하고 출처·버전·라이선스를 [THIRD_PARTY](THIRD_PARTY.md)에 기록합니다.
+
+다음 여성 코치 기준 원본은 [기성 에셋으로 외형과 운동 중 변형을 개선하고 시각 검토한 뒤](TODO.md#기성-에셋을-활용한-여성-코치-개선) 등록합니다.
 
 ## 구현 구조
 
